@@ -1,0 +1,22 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+uv.lock
+
+# Environment / Secrets
+.env
+.env.local
+config/*.secret.json
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Build / Distribution
+dist/
+build/
+*.egg-info/

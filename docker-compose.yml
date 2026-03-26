@@ -1,0 +1,29 @@
+services:
+  tank-agent:
+    build: .
+    container_name: mcp-battle-tank
+    network_mode: "host" # Use host networking to minimize internal bridge latency
+    environment:
+      - ARENA_URL=https://battle-tank-arena.vercel.app/api/mcp
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TICK_RATE_MS=100
+      - STRATEGY_INTERVAL_SEC=5
+    volumes:
+      - ./config:/app/config
+      - ./src:/app/src
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+
+  # Optional: Local monitoring for the Shadow State
+  visualizer:
+    image: node:20
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./visualizer:/app

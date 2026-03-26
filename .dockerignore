@@ -1,0 +1,19 @@
+# Exclude the local virtual environment (Docker will build its own)
+.venv/
+
+# Exclude source control
+.git/
+.gitignore
+
+# Exclude local caches
+__pycache__/
+.uv/
+.cache/
+
+# Exclude documentation and tests from the production image
+docs/
+tests/
+README.md
+
+# Exclude secrets (Inject these via Environment Variables instead)
+.env
